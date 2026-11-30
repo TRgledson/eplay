@@ -5,7 +5,7 @@ import cardReducer from './reducers/cart'
 
 export const store = configureStore({
   reducer: {
-    card: cardReducer,
+    cart: cardReducer,
     [api.reducerPath]: api.reducer
   },
   middleware: (getDefaultMiddleware) =>
