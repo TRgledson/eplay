@@ -10,7 +10,7 @@ type RowProps = {
 }
 
 type TabButtonProps = {
-  isActive: boolean
+  $isActive: boolean
 }
 
 export const Row = styled.div<RowProps>`
@@ -46,7 +46,7 @@ export const TabButton = styled.button<TabButtonProps>`
   font-size: 14px;
   font-weight: bold;
   color: ${cores.branca};
-  background-color: ${(props) => (props.isActive ? cores.verde : cores.preta)};
+  background-color: ${(props) => (props.$isActive ? cores.verde : cores.preta)};
   height: 32px;
   border: none;
   margin-right: 16px;
