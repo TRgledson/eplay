@@ -1,8 +1,9 @@
+import { useParams } from 'react-router-dom'
+
 import Gallery from '../../components/Gallery'
 import Hero from '../../components/Hero'
 import Section from '../../components/Section'
 
-import { useParams } from 'react-router-dom'
 import { useGetGameQuery } from '../../services/api'
 
 const Product = () => {

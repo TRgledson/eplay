@@ -1,13 +1,13 @@
 import { useDispatch } from 'react-redux'
 
-import { Banner, Infos } from './styled'
 import { Game } from '../../pages/Home'
-import { formataPreco } from '../ProductsList'
+import { parseToBrl } from '../../utils'
+import { add, open } from '../../store/reducers/cart'
 
 import Button from '../Button'
 import Tag from '../Tag'
 
-import { add, open } from '../../store/reducers/cart'
+import * as S from './styled'
 
 type Props = {
   game: Game
@@ -22,7 +22,7 @@ const Hero = ({ game }: Props) => {
   }
 
   return (
-    <Banner style={{ backgroundImage: `url(${game.media.cover})` }}>
+    <S.Banner style={{ backgroundImage: `url(${game.media.cover})` }}>
       <div className="container">
         <div>
           <div>
@@ -30,18 +30,18 @@ const Hero = ({ game }: Props) => {
             <Tag>{game.details.system}</Tag>
           </div>
         </div>
-        <Infos>
+        <S.Infos>
           <h2>{game.name}</h2>
           <p>
             {game.prices.discount && (
               <span>
-                De <s>{formataPreco(game.prices.old)}</s>
+                De <s>{parseToBrl(game.prices.old)}</s>
               </span>
             )}{' '}
             {game.prices.current && (
               <>
                 <br />
-                Por {formataPreco(game.prices.current)}
+                Por {parseToBrl(game.prices.current)}
               </>
             )}
           </p>
@@ -55,9 +55,9 @@ const Hero = ({ game }: Props) => {
               Adicionar ao carrinho
             </Button>
           )}
-        </Infos>
+        </S.Infos>
       </div>
-    </Banner>
+    </S.Banner>
   )
 }
 
