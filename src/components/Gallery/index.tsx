@@ -69,12 +69,7 @@ const Gallery = ({ defaultCover, name, items }: Props) => {
         <S.ModalContent className="container">
           <header>
             <h4>{name}</h4>
-            <img
-              className="close"
-              src={close}
-              alt="Icon Exit"
-              onClick={closeModal}
-            />
+            <img src={close} alt="Icon Exit" onClick={closeModal} />
           </header>
           {modal.type === 'image' ? (
             <img src={modal.url} alt={`Media de ${name}`} />
