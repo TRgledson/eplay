@@ -1,7 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-import { Game } from '../pages/Home'
-
 type Product = {
   id: number
   price: number
@@ -36,6 +34,10 @@ type PurchasePayload = {
   }
 }
 
+type PuchaseResponse = {
+  orderId: string
+}
+
 const api = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: 'https://api-ebac.vercel.app/api/eplay'
@@ -68,8 +70,7 @@ const api = createApi({
     getGame: builder.query<Game, string>({
       query: (id) => `jogos/${id}`
     }),
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    puchase: builder.mutation<any, PurchasePayload>({
+    puchase: builder.mutation<PuchaseResponse, PurchasePayload>({
       query: (body) => ({
         url: 'checkout',
         method: 'POST',
